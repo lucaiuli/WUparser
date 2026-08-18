@@ -667,7 +667,7 @@ class WUPWSParser(RMParser):
         ordered = ([r for r in candidates if r[2] == previous]
                    + [r for r in candidates if r[2] != previous])
 
-        for stale, km, sid, q, age in ordered[:3]:
+        for stale, km, sid, q, age, la, lo in ordered[:3]:
             if self.__historical(apiKey, sid, diagnose=False):
                 # NOTE: never put informational text in lastKnownError - the web UI
                 # treats any non-empty value as an error and renders it in red.
